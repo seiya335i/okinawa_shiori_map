@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>沖縄旅行 3泊4日 旅のしおり🌺</title>
+  <meta name="description" content="2026/3/16(月)〜3/20(金) 沖縄旅行3泊4日の旅のしおり。各スポットをタップすると現在地からGoogleマップでルート表示できます。" />
+  <style>
+    :root{
+      --bg1:#dff7ff;
+      --bg2:#fff7fb;
+      --card:#ffffffcc;
+      --text:#17324d;
+      --sub:#5f748a;
+      --accent:#00a7b7;
+      --accent-dark:#0f766e;
+      --pink:#ff7aa2;
+      --line:#dce8f2;
+      --shadow:0 12px 32px rgba(23,50,77,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,167,183,.18), transparent 26%),
+        radial-gradient(circle at top right, rgba(255,122,162,.16), transparent 24%),
+        linear-gradient(180deg,var(--bg1) 0%, #f7fbff 28%, var(--bg2) 100%);
+      min-height:100vh;
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:18px 14px 96px;
+    }
+    .hero,.day,.memo,.quick{
+      background:var(--card);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+    }
+    .hero{
+      padding:22px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:before,.hero:after{
+      content:"";
+      position:absolute;
+      border-radius:999px;
+      filter:blur(6px);
+      opacity:.6;
+    }
+    .hero:before{
+      width:180px;height:180px;
+      right:-36px;top:-48px;
+      background:radial-gradient(circle, rgba(0,167,183,.22), transparent 68%);
+    }
+    .hero:after{
+      width:180px;height:180px;
+      left:-42px;bottom:-70px;
+      background:radial-gradient(circle, rgba(255,122,162,.20), transparent 68%);
+    }
+    h1{
+      margin:0 0 8px;
+      font-size:clamp(28px,5.5vw,42px);
+      line-height:1.15;
+    }
+    .lead{
+      margin:0;
+      color:var(--sub);
+      line-height:1.7;
+      font-size:14px;
+    }
+    .chiprow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:14px;
+    }
+    .chip{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:12px;
+      font-weight:700;
+      color:#35536e;
+    }
+    .actions{
+      margin-top:16px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    button,.btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      border-radius:999px;
+      padding:12px 16px;
+      font-size:14px;
+      font-weight:800;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      transition:transform .12s ease, opacity .12s ease, box-shadow .12s ease;
+      box-shadow:0 4px 12px rgba(0,0,0,.06);
+    }
+    button:active,.btn:active{transform:scale(.985)}
+    .primary{background:linear-gradient(135deg,var(--accent),#17c9d9);color:#fff}
+    .secondary{background:#fff;color:var(--text);border:1px solid var(--line)}
+    .ghost{background:#eefbfc;color:#006774;border:1px solid #caeff3}
+    .notice{
+      margin-top:12px;
+      font-size:12px;
+      line-height:1.7;
+      color:var(--sub);
+    }
+    .quick{
+      margin-top:16px;
+      padding:14px;
+    }
+    .quick h2,.memo h2{
+      margin:0 0 10px;
+      font-size:18px;
+    }
+    .quick-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+    }
+    .quick-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px;
+    }
+    .quick-card .label{
+      font-size:12px;
+      color:var(--sub);
+      margin-bottom:6px;
+    }
+    .quick-card .value{
+      font-size:14px;
+      font-weight:800;
+      line-height:1.5;
+    }
+    .grid{
+      display:grid;
+      gap:16px;
+      margin-top:18px;
+    }
+    .day{
+      padding:18px;
+    }
+    .dayhead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .daykicker{
+      margin:0 0 4px;
+      color:var(--sub);
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.04em;
+    }
+    .daytitle{
+      margin:0;
+      font-size:22px;
+      line-height:1.35;
+    }
+    .datechip{
+      border-radius:999px;
+      padding:8px 12px;
+      background:#eefbfc;
+      color:#006774;
+      font-size:12px;
+      font-weight:800;
+      white-space:nowrap;
+      border:1px solid #caeff3;
+    }
+    .list{
+      display:grid;
+      gap:12px;
+    }
+    .item{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+    }
+    .time{
+      color:var(--accent);
+      font-size:13px;
+      font-weight:900;
+      margin-bottom:4px;
+    }
+    .title{
+      font-size:16px;
+      font-weight:900;
+      margin-bottom:6px;
+      line-height:1.45;
+    }
+    .desc{
+      margin:0;
+      color:var(--sub);
+      font-size:14px;
+      line-height:1.7;
+      white-space:pre-line;
+    }
+    .mapbuttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+    .mapbtn{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--line);
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .mapbtn.primaryMini{
+      background:var(--accent-dark);
+      color:#fff;
+      border-color:var(--accent-dark);
+    }
+    .memo{
+      margin-top:18px;
+      padding:18px;
+    }
+    .memo ul{
+      margin:0;
+      padding-left:18px;
+      color:var(--sub);
+      line-height:1.9;
+      font-size:14px;
+    }
+    .footer{
+      margin-top:20px;
+      font-size:12px;
+      color:var(--sub);
+      text-align:center;
+      line-height:1.7;
+    }
+    .floating{
+      position:fixed;
+      left:0; right:0; bottom:max(12px, env(safe-area-inset-bottom));
+      display:flex;
+      justify-content:center;
+      padding:0 12px;
+      pointer-events:none;
+      z-index:20;
+    }
+    .floating-inner{
+      pointer-events:auto;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+      max-width:980px;
+      width:fit-content;
+      padding:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.9);
+      border:1px solid rgba(220,232,242,.92);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+    }
+    .floating .mini{
+      padding:10px 12px;
+      font-size:12px;
+      font-weight:900;
+    }
+    @media (max-width:720px){
+      :root{--radius:20px}
+      .wrap{padding:12px 12px 110px}
+      .hero,.day,.memo,.quick{padding:16px}
+      .quick-grid{grid-template-columns:1fr}
+      .daytitle{font-size:20px}
+      .title{font-size:15px}
+      .floating-inner{width:100%}
+      .floating .mini{flex:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>沖縄旅行 3泊4日 旅のしおり🌺</h1>
+      <p class="lead">
+        日程：2026/3/16(月) 〜 2026/3/20(金)<br>
+        各スポットの<strong>「現在地→ここ」</strong>を押すと、Googleマップで現在地から目的地までのルートを開けます。
+      </p>
+      <div class="chiprow">
+        <div class="chip">Peach 往路 MM507</div>
+        <div class="chip">Peach 復路 MM506</div>
+        <div class="chip">レンタカーあり</div>
+        <div class="chip">体験予約済み</div>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="sharePage()">LINEなどで共有</button>
+        <button class="secondary" onclick="copyPageLink()">URLをコピー</button>
+        <button class="ghost" onclick="openMap('那覇空港')">まず空港を開く</button>
+      </div>
+      <div class="notice">
+        このHTMLは1ファイル完結です。Google Drive / Dropbox / Netlify / GitHub Pages などにそのままアップすれば共有用ページとして使えます。
+      </div>
+    </section>
+
+    <section class="quick">
+      <h2>すぐ使う情報</h2>
+      <div class="quick-grid">
+        <div class="quick-card">
+          <div class="label">ホテル 1</div>
+          <div class="value">ホテルサンスイ那覇<br><button class="mapbtn primaryMini" onclick="openMap('ホテルサンスイ那覇')">現在地→ホテル1</button></div>
+        </div>
+        <div class="quick-card">
+          <div class="label">ホテル 2</div>
+          <div class="value">ノボテル沖縄那覇<br><button class="mapbtn primaryMini" onclick="openMap('ノボテル沖縄那覇')">現在地→ホテル2</button></div>
+        </div>
+        <div class="quick-card">
+          <div class="label">主要スポット</div>
+          <div class="value">那覇空港 / 美ら海水族館 / 首里城公園</div>
+        </div>
+        <div class="quick-card">
+          <div class="label">旅のメイン体験</div>
+          <div class="value">パラセーリング / 青の洞窟体験ダイビング</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" id="schedule"></div>
+
+    <section class="memo">
+      <h2>予約情報メモ</h2>
+      <ul>
+        <li>航空会社：Peach</li>
+        <li>便名：往路 MM507 / 復路 MM506</li>
+        <li>レンタカー：沖縄レンタカー（送迎あり）</li>
+        <li>ホテル1：ホテルサンスイ那覇（3/16〜3/18）</li>
+        <li>ホテル2：ノボテル沖縄那覇（3/18〜3/20）</li>
+        <li>体験予約：パラセーリング / 青の洞窟 体験ダイビング（アソビュー予約済み）</li>
+      </ul>
+    </section>
+
+    <div class="footer">
+      共有先では、各スポットのボタンを押すだけで地図を開けます。<br>
+      Made for your Okinawa trip ✈️🌴
+    </div>
+  </div>
+
+  <div class="floating">
+    <div class="floating-inner">
+      <button class="primary mini" onclick="openMap('那覇空港')">那覇空港</button>
+      <button class="secondary mini" onclick="openMap('ホテルサンスイ那覇')">ホテル1</button>
+      <button class="secondary mini" onclick="openMap('ノボテル沖縄那覇')">ホテル2</button>
+      <button class="secondary mini" onclick="openMap('首里城公園')">首里城</button>
+    </div>
+  </div>
+
+  <script>
+    const itinerary = [
+      {
+        day: "Day 1",
+        date: "3/16(月)",
+        title: "沖縄到着！那覇ナイト",
+        items: [
+          { time: "14:45", title: "成田空港 第3ターミナル発", desc: "Peach MM507", map: "成田国際空港 第3ターミナル" },
+          { time: "18:15", title: "那覇空港 着", desc: "", map: "那覇空港" },
+          { time: "19:00", title: "レンタカー受取", desc: "沖縄レンタカー", map: "那覇空港 レンタカー 送迎エリア" },
+          { time: "20:00", title: "ホテルサンスイ那覇 チェックイン", desc: "", map: "ホテルサンスイ那覇" },
+          { time: "20:30", title: "夕食", desc: "ホテル近くの「ジャッキーステーキハウス」や「ステーキハウス88」など", mapOptions: ["ジャッキーステーキハウス", "ステーキハウス88 辻本店"] },
+          { time: "22:00", title: "波之上の湯でリラックス", desc: "ホテルの天然温泉", map: "ホテルサンスイ那覇 波之上の湯" }
+        ]
+      },
+      {
+        day: "Day 2",
+        date: "3/17(火)",
+        title: "北部遠征！空と海の大冒険",
+        items: [
+          { time: "08:30", title: "ホテル出発", desc: "高速利用：許田ICへ", map: "ホテルサンスイ那覇" },
+          { time: "10:30", title: "本部港 到着", desc: "", map: "本部港" },
+          { time: "11:30", title: "パラセーリング", desc: "アソビュー予約済み\nGoPro写真付きロープ長200mプラン", map: "本部港" },
+          { time: "12:30", title: "ランチ", desc: "本部町周辺で沖縄そば or 海鮮丼", map: "本部町 沖縄そば" },
+          { time: "14:00", title: "美ら海水族館", desc: "パラセーリングのセットチケット利用", map: "沖縄美ら海水族館" },
+          { time: "17:00", title: "北部を出発", desc: "西海岸のサンセットドライブ", map: "沖縄美ら海水族館" },
+          { time: "19:00", title: "那覇着・夕食", desc: "国際通り屋台村などでハシゴ酒もおすすめ", map: "国際通り屋台村" }
+        ]
+      },
+      {
+        day: "Day 3",
+        date: "3/18(水)",
+        title: "青の洞窟・タコライス・アメリカン！",
+        items: [
+          { time: "08:00", title: "チェックアウト・出発", desc: "", map: "ホテルサンスイ那覇" },
+          { time: "09:00", title: "恩納村（真栄田岬）へ", desc: "", map: "真栄田岬" },
+          { time: "10:30", title: "青の洞窟 体験ダイビング", desc: "アソビュー予約済み\n写真＆動画撮影付き", map: "青の洞窟 沖縄 真栄田岬" },
+          { time: "13:30", title: "ランチ：キングタコス 金武本店", desc: "タコライス発祥の地！", map: "キングタコス 金武本店" },
+          { time: "16:00", title: "アメリカンビレッジ", desc: "北谷町 観光・カフェ", map: "美浜タウンリゾート・アメリカンビレッジ" },
+          { time: "18:00", title: "ブルーシール 牧港本店", desc: "リニューアル店舗でアイス休憩", map: "ブルーシール 牧港本店" },
+          { time: "19:30", title: "ノボテル沖縄那覇 チェックイン", desc: "", map: "ノボテル沖縄那覇" }
+        ]
+      },
+      {
+        day: "Day 4",
+        date: "3/19(木)",
+        title: "癒やしのホテルライフ & インスタスポット",
+        items: [
+          { time: "午前", title: "インフィニティプールでまったり", desc: "ノボテル沖縄那覇", map: "ノボテル沖縄那覇" },
+          { time: "昼〜午後", title: "フリータイム", desc: "候補：港川外人住宅街、ウミカジテラス", mapOptions: ["港川ステイツサイドタウン", "瀬長島ウミカジテラス"] },
+          { time: "夜", title: "最後のディナー", desc: "アグー豚しゃぶしゃぶ or おしゃれイタリアン", mapOptions: ["那覇市 アグー豚 しゃぶしゃぶ", "那覇市 イタリアン"] }
+        ]
+      },
+      {
+        day: "Day 5",
+        date: "3/20(金)",
+        title: "首里散策＆帰宅",
+        items: [
+          { time: "09:30", title: "チェックアウト", desc: "", map: "ノボテル沖縄那覇" },
+          { time: "10:00", title: "首里城公園", desc: "ホテルから徒歩・車ですぐ", map: "首里城公園" },
+          { time: "11:30", title: "ランチ＆お土産購入", desc: "道の駅いとまん、または空港近く", mapOptions: ["道の駅いとまん", "那覇空港"] },
+          { time: "12:00", title: "レンタカー返却", desc: "12:00返却厳守", map: "那覇空港 レンタカー 返却" },
+          { time: "16:40", title: "那覇空港発", desc: "Peach MM506", map: "那覇空港" },
+          { time: "19:10", title: "成田空港 着", desc: "", map: "成田国際空港 第3ターミナル" }
+        ]
+      }
+    ];
+
+    const scheduleEl = document.getElementById("schedule");
+
+    function mapSearchUrl(query){
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    function mapDirUrl(destination){
+      return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination) + "&travelmode=driving";
+    }
+
+    function openMap(destination){
+      window.open(mapDirUrl(destination), "_blank");
+    }
+
+    function openSearch(place){
+      window.open(mapSearchUrl(place), "_blank");
+    }
+
+    function copyFallback(text){
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(textarea);
+    }
+
+    function copyText(text, message){
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(() => alert(message || "コピーしました")).catch(() => {
+          copyFallback(text);
+          alert(message || "コピーしました");
+        });
+      }else{
+        copyFallback(text);
+        alert(message || "コピーしました");
+      }
+    }
+
+    function copyPageLink(){
+      copyText(window.location.href, "URLをコピーしました");
+    }
+
+    async function sharePage(){
+      const shareData = {
+        title: document.title,
+        text: "沖縄旅行の旅のしおりです🌺",
+        url: window.location.href
+      };
+
+      if(navigator.share){
+        try{
+          await navigator.share(shareData);
+        }catch(e){}
+      }else{
+        copyText(shareData.title + "\n" + shareData.text + "\n" + shareData.url, "共有用テキストをコピーしました");
+      }
+    }
+
+    function esc(str){
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    function render(){
+      scheduleEl.innerHTML = itinerary.map(day => `
+        <section class="day">
+          <div class="dayhead">
+            <div>
+              <p class="daykicker">${day.day}</p>
+              <h2 class="daytitle">${day.title}</h2>
+            </div>
+            <div class="datechip">${day.date}</div>
+          </div>
+          <div class="list">
+            ${day.items.map(item => `
+              <article class="item">
+                <div class="time">${item.time}</div>
+                <div class="title">${item.title}</div>
+                ${item.desc ? `<p class="desc">${item.desc}</p>` : ""}
+                <div class="mapbuttons">
+                  ${item.map ? `
+                    <button class="mapbtn primaryMini" onclick="openMap('${esc(item.map)}')">現在地→ここ</button>
+                    <button class="mapbtn" onclick="openSearch('${esc(item.map)}')">場所を見る</button>
+                  ` : ""}
+                  ${item.mapOptions ? item.mapOptions.map(place => `
+                    <button class="mapbtn primaryMini" onclick="openMap('${esc(place)}')">現在地→${place}</button>
+                    <button class="mapbtn" onclick="openSearch('${esc(place)}')">場所を見る</button>
+                  `).join("") : ""}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
